@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/gun_pickup.gd" id="1_gun_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/BlasterSimple.tscn" id="2_blaster"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pickup"]
+size = Vector3(1.6, 0.8, 1.8)
+
+[node name="GunPickup" type="StaticBody3D"]
+script = ExtResource("1_gun_pickup")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_pickup")
+
+[node name="Visual" type="Node3D" parent="."]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0.9, 0)
+
+[node name="Blaster" parent="Visual" instance=ExtResource("2_blaster")]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0, 0)

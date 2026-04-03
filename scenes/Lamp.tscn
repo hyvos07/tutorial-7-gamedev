@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dcouf5ebbfrlk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wnpse"]
+albedo_color = Color(1, 0.19607843, 0.1882353, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gosxj"]
+albedo_color = Color(0.48, 0.25216004, 0.052800007, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_63omg"]
+albedo_color = Color(0.6509804, 0.3372549, 0.07058824, 1)
+
+[node name="ObjLamp" type="Node3D" unique_id=237594701]
+
+[node name="Lamp" type="CSGCombiner3D" parent="." unique_id=873603066]
+use_collision = true
+
+[node name="BagianAtas" type="CSGPolygon3D" parent="Lamp" unique_id=159892289]
+polygon = PackedVector2Array(0, 0, 0, 1, 0.5032363, 1.0567968, 1, 0)
+mode = 1
+spin_degrees = 360.0
+spin_sides = 8
+material = SubResource("StandardMaterial3D_wnpse")
+
+[node name="Tiang" type="CSGCylinder3D" parent="Lamp" unique_id=890568814]
+radius = 0.112
+material = SubResource("StandardMaterial3D_gosxj")
+
+[node name="BagianBawah" type="CSGCylinder3D" parent="Lamp" unique_id=1856228829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9973583, 0)
+radius = 0.614
+height = 0.28122067
+cone = true
+material = SubResource("StandardMaterial3D_63omg")

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c3bdchvcvmg3f"]
+
+[ext_resource type="Script" uid="uid://bcfbyy854h6ls" path="res://scripts/win.gd" id="1_iuiid"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iuiid"]
+custom_solver_bias = 0.035
+margin = 0.969
+size = Vector3(10, 10, 10)
+
+[node name="AreaTrigger" type="Area3D" unique_id=1161969295]
+script = ExtResource("1_iuiid")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=333640628]
+shape = SubResource("BoxShape3D_iuiid")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

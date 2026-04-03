@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://dltqory4o1xju"]
+
+[ext_resource type="PackedScene" uid="uid://saejh4ifoueq" path="res://scenes/World 1.tscn" id="1_ymo8b"]
+[ext_resource type="PackedScene" uid="uid://bjvvc4yryfqdq" path="res://scenes/Player.tscn" id="2_gpsl1"]
+[ext_resource type="PackedScene" uid="uid://c3bdchvcvmg3f" path="res://scenes/AreaTrigger.tscn" id="3_gpsl1"]
+[ext_resource type="Script" path="res://scripts/level_1_controller.gd" id="4_level_controller"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gate"]
+albedo_color = Color(0.22, 0.25, 0.35, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gate"]
+material = SubResource("StandardMaterial3D_gate")
+size = Vector3(48, 22, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gate"]
+size = Vector3(48, 22, 2)
+
+[node name="Level 1" type="Node3D" unique_id=887154999]
+script = ExtResource("4_level_controller")
+
+[node name="World 1" parent="." unique_id=2122047452 instance=ExtResource("1_ymo8b")]
+
+[node name="Player" parent="." unique_id=1973219123 instance=ExtResource("2_gpsl1")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 5.001171, 228.30914)
+
+[node name="FPSStartTrigger" parent="." unique_id=1161969295 instance=ExtResource("3_gpsl1")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 1.2, -0.35, 4.2, 72.4)
+trigger_action = 1
+sceneName = ""
+
+[node name="Lose" parent="." unique_id=390964146 instance=ExtResource("3_gpsl1")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 12, -2.6148224, -44.146652, 159.77582)
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=1026729118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2590866, 12.6659355, 111.54671)
+light_energy = 16.0
+light_indirect_energy = 2.206
+light_size = 1.0
+omni_range = 86.0
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="." unique_id=678284925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.31546, 23.1446, 48.66559)
+light_energy = 16.0
+light_indirect_energy = 2.206
+light_size = 1.0
+omni_range = 86.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=1789191684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15821075, 14.350101, 208.8205)
+light_energy = 16.0
+light_indirect_energy = 2.206
+light_size = 1.0
+omni_range = 86.0
+
+[node name="TargetSpawns" type="Node3D" parent="."]
+
+[node name="SpawnA" type="Marker3D" parent="TargetSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.0, 0.0, 56.0)
+
+[node name="SpawnB" type="Marker3D" parent="TargetSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 1.0, 42.0)
+
+[node name="SpawnC" type="Marker3D" parent="TargetSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.0, 0.0, 25.0)
+
+[node name="SpawnD" type="Marker3D" parent="TargetSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.0, 2.0, 18.0)
+
+[node name="SpawnE" type="Marker3D" parent="TargetSpawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0, 2.0, 10.0)
+
+[node name="Level2Gate" type="Node3D" parent="."]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 7.0, 76.0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level2Gate"]
+mesh = SubResource("BoxMesh_gate")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Level2Gate"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level2Gate/StaticBody3D"]
+disabled = true
+shape = SubResource("BoxShape3D_gate")

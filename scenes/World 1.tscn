@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://saejh4ifoueq"]
+
+[ext_resource type="PackedScene" path="res://scenes/GunPickup.tscn" id="1_gun_pickup"]
+
+[node name="World 1" type="Node3D" unique_id=2122047452]
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=944680965]
+use_collision = true
+
+[node name="Room 1" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1564676586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5358658, 18.755432, 37.552673)
+use_collision = true
+flip_faces = true
+size = Vector3(85.561, 40, 75.995)
+
+[node name="Lane" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1981715848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10741043, 13.902153, 169.20636)
+flip_faces = true
+size = Vector3(50.131607, 30.284302, 187.8728)
+
+[node name="Pit" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1324873607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15023041, -26.590334, 160.77542)
+flip_faces = true
+size = Vector3(50.132, 53.445652, 106.20259)
+
+[node name="Long Box" type="CSGBox3D" parent="." unique_id=1691686664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08588028, -5.272835, 160.9855)
+use_collision = true
+size = Vector3(9.806641, 9.799316, 55.562717)
+
+[node name="First Box" type="CSGBox3D" parent="." unique_id=437684345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32479477, -5.2593327, 200.93033)
+use_collision = true
+size = Vector3(9.806641, 9.799316, 10.018799)
+
+[node name="Last Box" type="CSGBox3D" parent="." unique_id=1326313309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0031318665, -5.2458305, 120.44342)
+use_collision = true
+size = Vector3(9.806641, 9.799316, 10.018799)
+
+[node name="GunPickup" parent="." unique_id=278108139 instance=ExtResource("1_gun_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.127, -0.6, 82)
