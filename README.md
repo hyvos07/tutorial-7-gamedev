@@ -1,6 +1,6 @@
 # Latihan Mandiri: Eksplorasi Mechanics 3D
 
-[![demo video](assets/thumbnail.png)](assets/demo.mp4)
+<video src="assets/demo.mp4" controls></video>
 
 Project sekarang memiliki mode FPS challenge dalam satu level yang sama, dengan alur utama gameplay seperti berikut:
 
